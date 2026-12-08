@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطب</title>
+<style>
+body{font-family:sans-serif;background:#10231c;color:#fff;margin:0;padding:16px}
+h1{text-align:center;color:#e6c46a}
+input{width:100%;padding:12px;font-size:16px;border-radius:8px;border:0;box-sizing:border-box}
+.item{background:#1b3a2f;margin-top:10px;padding:14px;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>خطب</h1>
+<input id="q" placeholder="ابحث بالشيخ أو العنوان">
+<div id="list"></div>
+<script>
+var khutab=[{sheikh:"مثال",title:"خطبة تجريبية"}];
+function show(){var t=document.getElementById("q").value;var h="";
+khutab.forEach(function(k){if((k.sheikh+k.title).indexOf(t)>-1){h+='<div class="item"><b>'+k.title+'</b><br>'+k.sheikh+'</div>';}});
+document.getElementById("list").innerHTML=h;}
+document.getElementById("q").oninput=show;show();
+</script>
+</body>
+</html>
