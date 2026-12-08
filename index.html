@@ -8,7 +8,8 @@
 body{font-family:sans-serif;background:#10231c;color:#fff;margin:0;padding:16px}
 h1{text-align:center;color:#e6c46a}
 input{width:100%;padding:12px;font-size:16px;border-radius:8px;border:0;box-sizing:border-box}
-.item{background:#1b3a2f;margin-top:10px;padding:14px;border-radius:10px}
+a.item{display:block;background:#1b3a2f;margin-top:10px;padding:14px;border-radius:10px;color:#fff;text-decoration:none}
+a.item span{color:#e6c46a}
 </style>
 </head>
 <body>
@@ -16,9 +17,11 @@ input{width:100%;padding:12px;font-size:16px;border-radius:8px;border:0;box-sizi
 <input id="q" placeholder="ابحث بالشيخ أو العنوان">
 <div id="list"></div>
 <script>
-var khutab=[{sheikh:"مثال",title:"خطبة تجريبية"}];
+var khutab=[
+{sheikh:"أبو عبدالرحمن أحمد بن عثمان العدني",title:"ولن يجعل الله للكافرين على المؤمنين سبيلا",url:"https://t.me/mznxbcvmzmzmzmz/9309"}
+];
 function show(){var t=document.getElementById("q").value;var h="";
-khutab.forEach(function(k){if((k.sheikh+k.title).indexOf(t)>-1){h+='<div class="item"><b>'+k.title+'</b><br>'+k.sheikh+'</div>';}});
+khutab.forEach(function(k){if((k.sheikh+k.title).indexOf(t)>-1){h+='<a class="item" href="'+k.url+'"><b>'+k.title+'</b><br><span>'+k.sheikh+'</span></a>';}});
 document.getElementById("list").innerHTML=h;}
 document.getElementById("q").oninput=show;show();
 </script>
